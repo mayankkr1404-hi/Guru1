@@ -1,15 +1,15 @@
+
 trigger:
 - main
 
 pool:
-  vmImage: 'ubuntu-22.04'
+  vmImage: ubuntu-latest
 
 steps:
-- task: JavaToolInstaller@0
-  inputs:
-    versionSpec: '17'
-    jdkArchitectureOption: 'x64'
-    jdkSourceOption: 'PreInstalled'
+- script: |
+    java -version
+    mvn -version
+  displayName: 'Check Java and Maven'
 
 - task: Maven@4
   displayName: 'Build Maven Project'
